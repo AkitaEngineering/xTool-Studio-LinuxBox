@@ -28,7 +28,9 @@ Allow several GiB of free space for the container, Windows installer, and extrac
    To preview the setup without any downloads or file changes, run `./install.sh --dry-run --yes`. Fish users can also run `./install.fish` with the same options.
 
 3. Choose your GPU when prompted. On Linux, keep the default **Ubuntu 24.04** image unless you want to build a local image.
-4. Open **xTool Studio** from your app menu. Complete xTool's first-run questions in the app. If the Windows installer opens instead, complete it and open **xTool Studio** again.
+4. Open the app from your menu. Complete xTool's first-run questions in the app. If the Windows installer opens first, complete it and launch the app again.
+
+The current installer source adds **XTool Studio LinuxBox** to the app menu with the penguin icon. On KDE Plasma, click the penguin in the system tray to launch it. Setup starts the tray launcher when run from a Plasma session and adds it to Plasma Autostart for future logins.
 
 The installer downloads xTool Studio 1.9.11, the Windows build these compatibility fixes support. Pass `--experimental` to download the newest build from xTool's release notes instead. That track is still experimental. On 1.11 the country window can open, and later device setup is not covered by the 1.9.11 fixes. To choose one specific installer, pass its x64 Windows URL with `--url` or set `XTOOL_URL`. [xTool release notes](https://support.xtool.com/article/1773)
 

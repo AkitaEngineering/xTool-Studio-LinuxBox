@@ -11,10 +11,11 @@ export HOME="$scratch/home"
 export PATH="$scratch/bin:$PATH"
 export XTOOL_TEST_CALLS="$scratch/commands"
 export XTOOL_TEST_OS=Linux
-unset XTOOL_URL
+unset XTOOL_URL DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP XDG_DATA_HOME XDG_CONFIG_HOME
 mkdir -p "$HOME/.local/share/applications" "$scratch/bin"
 desktop_file="$HOME/.local/share/applications/xtool-studio-xToolStudio.desktop"
-printf 'Exec=/run/host/usr/bin/distrobox-enter\n' > "$desktop_file"
+printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=xTool Studio' \
+    'Exec=/run/host/usr/bin/distrobox-enter' > "$desktop_file"
 cp "$desktop_file" "$scratch/original.desktop"
 
 cat > "$scratch/bin/distrobox" <<'STUB'
@@ -107,12 +108,11 @@ if grep -Fq 'Distrobox' "$scratch/output"; then
 fi
 
 if command -v fish >/dev/null; then
-    export XDG_CACHE_HOME="$scratch/fish-cache"
-    export XDG_CONFIG_HOME="$scratch/fish-config"
-    export XDG_DATA_HOME="$scratch/fish-data"
-    ./install.fish --dry-run --yes --gpu 4 > "$scratch/output"
+    XDG_CACHE_HOME="$scratch/fish-cache" XDG_CONFIG_HOME="$scratch/fish-config" XDG_DATA_HOME="$scratch/fish-data" \
+        ./install.fish --dry-run --yes --gpu 4 > "$scratch/output"
     grep -Fq 'would install supported xTool Studio 1.9.11' "$scratch/output"
-    ./uninstall.fish --dry-run --yes > "$scratch/output"
+    XDG_CACHE_HOME="$scratch/fish-cache" XDG_CONFIG_HOME="$scratch/fish-config" XDG_DATA_HOME="$scratch/fish-data" \
+        ./uninstall.fish --dry-run --yes > "$scratch/output"
     grep -Fq 'Preview complete' "$scratch/output"
 fi
 

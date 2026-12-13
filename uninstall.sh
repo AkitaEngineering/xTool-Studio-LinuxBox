@@ -6,11 +6,12 @@
 LOG_DIR="$HOME/.cache/xtool-studio-cachy-box"
 LOG_FILE="$LOG_DIR/uninstall.log"
 APP_HOME="$HOME/.local/share/xtool-studio"
-DESKTOP_DIR="$HOME/.local/share/applications"
 CONTAINER_NAME="xtool-studio"
 NON_INTERACTIVE=false
 DRY_RUN=false
 HOST_OS="$(uname -s)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/scripts/desktop-integration.sh"
 
 usage(){
     cat <<HELP
@@ -128,22 +129,30 @@ elif [ "$HOST_OS" = "Linux" ]; then
             esac
         done <<< "$images"
     fi
-    desktop_files=("$DESKTOP_DIR/$CONTAINER_NAME-xToolStudio.desktop")
+fi
+
+if [ "$HOST_OS" = Linux ]; then
+    desktop_paths "$CONTAINER_NAME-xToolStudio"
+    desktop_files=("$HOME/.local/share/applications/$CONTAINER_NAME-xToolStudio.desktop")
 else
-    desktop_files=("$DESKTOP_DIR/xToolStudio.desktop" "$HOME/.local/bin"/{xToolStudio,xtool-map-windows.py,xtool-asar-version.pl})
+    desktop_paths xToolStudio
+    desktop_files=("$HOME/.local/share/applications/xToolStudio.desktop" "$HOME/.local/bin"/{xToolStudio,xtool-map-windows.py,xtool-asar-version.pl})
 fi
 
 if [ "$DRY_RUN" = true ]; then
-    log 'Would remove the launcher files and cached setup scripts.'
+    log 'Would remove the menu icon, tray launcher, and cached setup scripts.'
 else
     log 'Removing launcher files and cached setup scripts.'
-    rm -f -- "${desktop_files[@]}" "$LOG_DIR"/{container-setup.env,container-setup.sh,install-freebsd.sh,install-payload.sh,xtool-studio-launcher.sh,xtool-map-windows.py,xtool-asar-version.pl} || {
+    rm -f -- "${desktop_files[@]}" "$DESKTOP_FILE" "$TRAY_FILE" "$TRAY_DIR/icon.png" "$LOG_DIR"/{container-setup.env,container-setup.sh,install-freebsd.sh,install-payload.sh,xtool-studio-launcher.sh,xtool-map-windows.py,xtool-asar-version.pl} || {
         log 'Some launcher or setup files could not be removed.'
         exit 1
     }
-    if [ -d "$DESKTOP_DIR" ] && command -v update-desktop-database &>/dev/null; then
-        run_logged update-desktop-database "$DESKTOP_DIR" || log 'Could not refresh the desktop menu database.'
+    if [ -f "$TRAY_DIR/tray.py" ] && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] && desktop_tray_python; then
+        run_logged "$TRAY_PYTHON" "$TRAY_DIR/tray.py" --stop || log 'Could not stop the running KDE Plasma tray launcher.'
     fi
+    rm -f -- "$TRAY_DIR/tray.py" || exit 1
+    rmdir "$TRAY_DIR" 2>/dev/null || true
+    desktop_refresh || log 'Could not refresh the desktop menu database.'
 fi
 
 cleanup_config=""

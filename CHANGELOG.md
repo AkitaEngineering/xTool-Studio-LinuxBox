@@ -4,6 +4,7 @@
 
 - The installer stays on xTool Studio 1.9.11. `--experimental` downloads the newest Windows build, and the 1.9.11 archive patch is not applied to other builds.
 - xTool Studio 1.11 launches without the 1.9.11 graphics overrides so its country window can open.
+- The app menu uses the XTool Studio LinuxBox icon, and KDE Plasma gets a system tray launcher that starts at login.
 
 ## 1.1.0 · 2026-11-22
 

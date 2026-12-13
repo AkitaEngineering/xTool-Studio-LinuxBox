@@ -93,9 +93,9 @@ elif tool == "distrobox":
     if args == ["list", "--no-color"]:
         print("ID | NAME | STATUS | IMAGE")
         if state.exists():
-            print("123 | xtool-studio | Up | ubuntu")
+            print(f"123 | {state.read_text()} | Up | ubuntu")
     elif args[:1] == ["create"]:
-        state.touch()
+        state.write_text(args[args.index("--name") + 1])
     elif args[:1] == ["rm"]:
         state.unlink(missing_ok=True)
     elif args[:1] == ["enter"]:
@@ -106,12 +106,19 @@ elif tool == "distrobox":
                 attempt.touch()
                 sys.exit(1)
         elif command[:1] == ["distrobox-export"]:
-            desktop = Path(os.environ["HOME"]) / ".local/share/applications/xtool-studio-xToolStudio.desktop"
+            container = args[args.index("--no-workdir") + 1]
+            desktop = Path(os.environ["HOME"]) / f".local/share/applications/{container}-xToolStudio.desktop"
             desktop.parent.mkdir(parents=True, exist_ok=True)
-            desktop.write_text("[Desktop Entry]\nExec=/run/host/usr/bin/distrobox-enter -n xtool-studio -- /usr/local/bin/xToolStudio\nIcon=/run/host/icon.png\n")
+            desktop.write_text(
+                "[Desktop Entry]\nType=Application\nName=xTool Studio\n"
+                f"Exec=/run/host/usr/bin/distrobox-enter -n {container} -- /usr/local/bin/xToolStudio %F\n"
+                "Icon=/run/host/icon.png\nStartupWMClass=xToolStudio\n"
+            )
 elif tool == "podman":
     if args[:1] == ["images"]:
         print("localhost/xtool-custom-amd:latest")
+elif tool in ("sudo", "doas"):
+    sys.exit(1)
 '''
 
 
@@ -130,9 +137,11 @@ class RuntimeChecks(unittest.TestCase):
                         DISPLAY="", XTOOL_TEST_CALLS=str(self.calls_file),
                         XTOOL_TEST_STATE=str(self.scratch / "container"),
                         XTOOL_TEST_REAL_MV=shutil.which("mv"))
-        for key in ("XTOOL_URL", "XTOOL_FORCE_SOFTWARE_RENDERING", "WINEDLLOVERRIDES", "WINEARCH"):
+        for key in ("XTOOL_URL", "XTOOL_FORCE_SOFTWARE_RENDERING", "WINEDLLOVERRIDES", "WINEARCH",
+                    "DBUS_SESSION_BUS_ADDRESS", "XDG_CURRENT_DESKTOP", "XDG_DATA_HOME", "XDG_CONFIG_HOME"):
             self.env.pop(key, None)
-        for tool in ("wine", "wineboot", "wineserver", "curl", "7z", "pgrep", "id", "uname", "mv", "distrobox", "podman"):
+        for tool in ("wine", "wineboot", "wineserver", "curl", "7z", "pgrep", "id", "uname",
+                     "mv", "distrobox", "podman", "sudo", "doas"):
             path = self.bin / tool
             path.write_text(f"#!{sys.executable}\n" + TOOL_STUB)
             path.chmod(0o755)
@@ -361,8 +370,52 @@ class RuntimeChecks(unittest.TestCase):
         self.assertIn("--dns 1.1.1.1 --dns 8.8.8.8", creates[-1]["args"][-2])
         desktop = self.user_home / ".local/share/applications/xtool-studio-xToolStudio.desktop"
         self.assertIn("Exec=/usr/bin/distrobox-enter", desktop.read_text())
-        self.assertIn("Icon=/run/host/icon.png", desktop.read_text())
+        icon = self.user_home / ".local/share/xtool-studio-linuxbox/xtool-studio-xToolStudio/icon.png"
+        self.assertIn(f"Icon={icon}", desktop.read_text())
+        self.assertEqual(icon.read_bytes(), (ROOT / "site/assets/linuxbox-penguin.png").read_bytes())
         self.assertFalse(list((self.user_home / ".cache/xtool-studio-cachy-box").glob("setup.*")))
+
+    def test_plasma_install_and_uninstall_with_custom_xdg_directories(self):
+        if self.run_command("/usr/bin/python3", "-c", "from PyQt6 import QtWidgets, QtDBus").returncode:
+            self.skipTest("Host PyQt6 is required for the Plasma tray installer check")
+
+        data = self.scratch / "data with spaces"
+        config = self.scratch / "config with spaces"
+        plasma = dict(XDG_CURRENT_DESKTOP="KDE", XDG_DATA_HOME=f"{data}/", XDG_CONFIG_HOME=str(config))
+        container = "xtool-custom"
+        desktop_id = f"{container}-xToolStudio"
+        desktop = data / "applications" / f"{desktop_id}.desktop"
+        legacy_desktop = self.user_home / ".local/share/applications" / desktop.name
+        autostart = config / "autostart" / f"{desktop_id}-tray.desktop"
+        assets = data / "xtool-studio-linuxbox" / desktop_id
+        options = ("--yes", "--container-name", container)
+        install = self.run_command(str(ROOT / "install.sh"), *options, "--gpu", "4",
+                                   "--url", "https://example.invalid/new.exe", **plasma)
+        self.assertEqual(install.returncode, 0, install.stdout + install.stderr)
+        self.assertIn(f"Name=XTool Studio LinuxBox (on {container})", desktop.read_text())
+        self.assertIn(f"Icon={assets / 'icon.png'}", desktop.read_text())
+        self.assertIn("StartupWMClass=xToolStudio", desktop.read_text())
+        self.assertFalse(legacy_desktop.exists())
+        self.assertIn("OnlyShowIn=KDE;", autostart.read_text())
+        self.assertIn(f'"{assets / "tray.py"}"', autostart.read_text())
+        self.assertIn(f'"{container}"', autostart.read_text())
+        self.assertTrue((assets / "tray.py").is_file())
+        if shutil.which("desktop-file-validate"):
+            validation = self.run_command("desktop-file-validate", str(desktop), str(autostart))
+            self.assertEqual(validation.returncode, 0, validation.stdout + validation.stderr)
+
+        uninstall = str(ROOT / "uninstall.sh")
+        preview = self.run_command(uninstall, *options, "--dry-run", **plasma)
+        self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
+        self.assertTrue(autostart.exists())
+        unrelated = desktop.parent / "keep.desktop"
+        unrelated.touch()
+        removal = self.run_command(uninstall, *options, **plasma)
+        self.assertEqual(removal.returncode, 0, removal.stdout + removal.stderr)
+        self.assertFalse(desktop.exists())
+        self.assertFalse(autostart.exists())
+        self.assertFalse(assets.exists())
+        self.assertTrue(unrelated.exists())
 
 
 if __name__ == "__main__":

@@ -22,6 +22,10 @@ distrobox enter --no-workdir xtool-studio -- /usr/local/bin/xToolStudio
 
 On FreeBSD, run `"$HOME/.local/bin/xToolStudio"`. For app-menu launches on either system, check `~/.cache/xtool-studio-cachy-box/launch.log`.
 
+## KDE Plasma does not show the tray icon
+
+Look for **XTool Studio LinuxBox** under the hidden icons in Plasma’s system tray. You can set its visibility in the System Tray settings. If the entry is missing, check that **XTool Studio LinuxBox Tray** is enabled under **System Settings → Autostart**. If setup reported a missing PyQt6 package, install your distribution’s PyQt6 bindings and rerun setup. Tray startup errors from installation are recorded in `~/.cache/xtool-studio-cachy-box/tray.log`.
+
 ## xTool Studio 1.9.11 has a blank or clipped first-run window
 
 - Use your NVIDIA, AMD, or Intel graphics option. Software rendering can open a blank country window. Allow about 15 seconds for the dialog to paint.

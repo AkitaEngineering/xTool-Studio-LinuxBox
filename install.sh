@@ -29,6 +29,7 @@ PAYLOAD_SRC="$SCRIPT_DIR/scripts/install-payload.sh"
 LAUNCHER_SRC="$SCRIPT_DIR/scripts/xtool-studio-launcher.sh"
 MAPPER_SRC="$SCRIPT_DIR/scripts/xtool-map-windows.py"
 ASAR_VERSION_SRC="$SCRIPT_DIR/scripts/xtool-asar-version.pl"
+source "$SCRIPT_DIR/scripts/desktop-integration.sh"
 
 log(){
     local level="$1" timestamp
@@ -372,6 +373,51 @@ prepare_setup(){
     write_setup_env
 }
 
+prepare_plasma_tray(){
+    local elevate=sudo
+    desktop_tray_python && return 0
+    if ! command -v sudo >/dev/null 2>&1 && command -v doas >/dev/null 2>&1; then
+        elevate=doas
+    fi
+    log "INFO" "Installing the host Qt bindings for the KDE Plasma tray icon."
+    if [ "$HOST_OS" = FreeBSD ]; then
+        run_logged "$elevate" pkg install -y devel/py-qt6-pyqt || return 1
+    elif command -v pacman >/dev/null 2>&1; then
+        run_logged "$elevate" pacman -S --needed --noconfirm python-pyqt6 || return 1
+    elif command -v apt >/dev/null 2>&1; then
+        run_logged "$elevate" apt install -y python3-pyqt6 || return 1
+    elif command -v dnf >/dev/null 2>&1; then
+        run_logged "$elevate" dnf install -y python3-pyqt6-base || return 1
+    else
+        return 1
+    fi
+    desktop_tray_python
+}
+
+install_desktop_entry(){
+    local desktop_id="xToolStudio" name="XTool Studio LinuxBox"
+    local launcher=("$HOME/.local/bin/xToolStudio")
+    if [ "$HOST_OS" = Linux ]; then
+        desktop_id="$CONTAINER_NAME-xToolStudio"
+        launcher=(distrobox enter --no-workdir "$CONTAINER_NAME" -- /usr/local/bin/xToolStudio)
+        if [ "$CONTAINER_NAME" != xtool-studio ]; then
+            name="$name (on $CONTAINER_NAME)"
+        fi
+    fi
+    desktop_paths "$desktop_id"
+    local exported_file="$HOME/.local/share/applications/$desktop_id.desktop"
+    [ -f "$exported_file" ] || fail "Desktop file was not created. See $LOG_FILE for details."
+    desktop_install_menu "$exported_file" "$name" || fail "Could not install the app menu entry at $DESKTOP_FILE."
+    if plasma_session || command -v plasmashell >/dev/null 2>&1; then
+        if prepare_plasma_tray && desktop_install_tray "$name" "${launcher[@]}"; then
+            log "INFO" "Installed the KDE Plasma tray launcher at $TRAY_FILE."
+        else
+            log "WARN" "Could not install the KDE Plasma tray launcher. Check the host PyQt6 package and rerun setup."
+        fi
+    fi
+    desktop_refresh || log "WARN" "Could not refresh the desktop menu database."
+}
+
 
 # --- Windows installer: supported 1.9.11, or --experimental for newest ---
 
@@ -463,7 +509,7 @@ if [ "$HOST_OS" = "FreeBSD" ]; then
     echo -e "\n${YELLOW}FreeBSD setup uses native Wine from pkg.${NC}"
     LAST_STEP="freebsd:packages"
     if [ "$DRY_RUN" = true ]; then
-        log "INFO" "DRY RUN: would install Wine with pkg, set up xTool Studio, and add a desktop entry."
+        log "INFO" "DRY RUN: would install Wine with pkg, set up xTool Studio, and add a desktop entry and KDE Plasma tray launcher."
         exit 0
     fi
     log "INFO" "Installing xTool Studio with native Wine. Setup log: $LOG_FILE"
@@ -473,11 +519,10 @@ if [ "$HOST_OS" = "FreeBSD" ]; then
     if [ "$freebsd_rc" -ne 0 ]; then
         fail "FreeBSD Wine setup failed. See $LOG_FILE for details."
     fi
-    if [ ! -f "$HOME/.local/share/applications/xToolStudio.desktop" ]; then
-        fail "Desktop file was not created. See $LOG_FILE for details."
-    fi
+    LAST_STEP="desktop:entry"
+    install_desktop_entry
     echo -e "${GREEN}Setup complete.${NC}"
-    printf 'Open xTool Studio from your app menu or run "%s/.local/bin/xToolStudio".\n' "$HOME"
+    printf 'Open XTool Studio LinuxBox from your app menu or run "%s/.local/bin/xToolStudio".\n' "$HOME"
     printf 'Desktop launch log: %s/launch.log\n' "$LOG_DIR"
     rm -f -- "$LAST_STEP_FILE"
     exit 0
@@ -580,7 +625,7 @@ while [ "$SUCCESS" = false ]; do
     LAST_STEP="install:packages"
     log "INFO" "Installing packages and downloading application inside container"
     if [ "$DRY_RUN" = true ]; then
-        log "INFO" "DRY RUN: would install Wine and xTool Studio, then add xTool Studio to your app menu."
+        log "INFO" "DRY RUN: would install Wine and xTool Studio, then add the app menu entry and KDE Plasma tray launcher."
         exit 0
     else
         enter_container /bin/bash "$SETUP_DIR/container-setup.sh"
@@ -603,20 +648,13 @@ while [ "$SUCCESS" = false ]; do
 done
 
 # --- Step 4: Export & Final Fixes ---
-echo -e "\n${BLUE}Adding xTool Studio to your app menu...${NC}"
+echo -e "\n${BLUE}Adding XTool Studio LinuxBox to your app menu...${NC}"
 LAST_STEP="export:app"
 enter_container distrobox-export --app xToolStudio || fail "Could not export xTool Studio. See $LOG_FILE for details."
-desktop_dir="$HOME/.local/share/applications"
-desktop_file="$desktop_dir/$CONTAINER_NAME-xToolStudio.desktop"
-if [ ! -f "$desktop_file" ]; then
-    fail "Distrobox did not create $desktop_file. See $LOG_FILE for details."
-fi
-sed -i 's|^Exec=/run/host/|Exec=/|' "$desktop_file" || fail "Could not update $desktop_file."
-if command -v update-desktop-database >/dev/null 2>&1; then
-    update-desktop-database "$desktop_dir" || log "WARN" "Could not refresh the desktop menu database."
-fi
+LAST_STEP="desktop:entry"
+install_desktop_entry
 rm -f -- "$LAST_STEP_FILE"
 echo -e "${GREEN}Setup complete.${NC}"
-echo "Open xTool Studio from your app menu."
+echo "Open XTool Studio LinuxBox from your app menu."
 printf 'For terminal output, run distrobox enter --no-workdir %s -- /usr/local/bin/xToolStudio\n' "$CONTAINER_NAME"
 printf 'Desktop launch log: %s/launch.log\n' "$LOG_DIR"
