@@ -131,22 +131,35 @@
     <section class="wrap section" id="setup" aria-labelledby="setup-title">
       <div class="split-heading">
         <h2 id="setup-title">Install XTool Studio LinuxBox</h2>
-        <p>Download the open-source installer from GitHub. It fetches the x64 Windows installer directly from xTool.</p>
+        <p>The setup script downloads xTool Studio 1.9.11 directly from xTool and configures Wine for that build’s first-run dialogs.</p>
       </div>
       <div class="setup-grid">
         <ol class="steps" role="list">
-          <li><h3>Download and extract</h3><p>Choose <strong>Source code (tar.gz)</strong> on the <a href="https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest">release page</a>. Open a terminal in the extracted folder.</p></li>
-          <li><h3>Check your system and install</h3><p>Run the commands as your regular user. They check your prerequisites and select Windows build 1.9.11 explicitly.</p></li>
-          <li><h3>Choose graphics and launch</h3><p>Pick NVIDIA, AMD, Intel, or software rendering. On Linux, Ubuntu 24.04 is the default image. After setup, open <strong>xTool Studio</strong> from your app menu.</p></li>
+          <li>
+            <h3>Extract the GitHub source archive</h3>
+            <p>Under Assets on the <a href="https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest">release page</a>, choose <strong>Source code (tar.gz)</strong>. Extract it and open a terminal in the folder containing <code>install.sh</code>.</p>
+          </li>
+          <li>
+            <h3>Check your host and run setup</h3>
+            <p>Run the <a href="#setup-commands">installation commands</a> as your regular user. The check looks for curl on both systems, Podman and Distrobox on Linux, and <code>pkg</code> plus either <code>doas</code> or <code>sudo</code> on FreeBSD. Setup starts after the check passes.</p>
+          </li>
+          <li>
+            <h3>Match your graphics hardware</h3>
+            <p>Choose NVIDIA, AMD, or Intel to match your GPU. Choose software rendering if you have no usable GPU. On Linux, keep the Ubuntu 24.04 image unless you want to build one locally.</p>
+          </li>
+          <li>
+            <h3>Complete xTool Studio’s first run</h3>
+            <p>Open <strong>xTool Studio</strong> from your app menu. If the Windows installer opens first, let it finish and launch the app again. Then select your country or region and complete the first-run dialogs.</p>
+          </li>
         </ol>
-        <div class="command-panel">
+        <div class="command-panel" id="setup-commands">
           <div class="command-heading">
-            <span>Terminal</span>
+            <span>Install build 1.9.11</span>
             <button class="copy" type="button" hidden data-copy="install-commands">Copy commands</button>
           </div>
           <pre><code id="install-commands">./install.sh --check &amp;&amp; ./install.sh --url \
   'https://storage.atomm.com/efficacy/atomm-package/packages/109/afffecbb-38d7-40ed-8bba-7e7acee5c18c/xTool-Studio-x64-1.9.11.exe'</code></pre>
-          <p class="command-note"><strong>Preview first</strong> with <code>./install.sh --dry-run --yes</code>. The preview skips downloads and file changes.</p>
+          <p class="command-note"><strong>Preview your setup</strong> with <code>./install.sh --dry-run --yes</code> to see the detected GPU and planned changes without downloading or writing files.</p>
           <span class="sr-only" role="status" id="copy-status"></span>
         </div>
       </div>
