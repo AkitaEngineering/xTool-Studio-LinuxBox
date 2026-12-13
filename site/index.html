@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>xTool Studio on Linux and FreeBSD | LinuxBox</title>
+  <title>xTool Studio LinuxBox | Linux and FreeBSD</title>
   <meta name="description" content="Run xTool Studio on Linux with Wine, Podman, and Distrobox, or on FreeBSD with native Wine. Download LinuxBox and check setup and device compatibility.">
   <meta name="keywords" content="xTool Studio Linux, xTool Studio FreeBSD, xTool Studio LinuxBox, xTool Studio Cachy Box, Wine, Distrobox, Podman, laser engraving">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f7f4ed">
   <link rel="canonical" href="https://akitaengineering.github.io/xTool-Studio-LinuxBox/">
   <link rel="alternate" type="text/plain" title="LinuxBox project summary" href="llms.txt">
-  <link rel="icon" type="image/png" href="assets/terminal-mark.png">
+  <link rel="icon" type="image/png" href="assets/linuxbox-penguin.png">
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="copy.js" defer></script>
@@ -23,12 +23,12 @@
   <meta property="og:image" content="https://akitaengineering.github.io/xTool-Studio-LinuxBox/assets/social-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="xTool Studio LinuxBox wordmark and a laser-engraved birch panel on a honeycomb work bed.">
+  <meta property="og:image:alt" content="xTool Studio LinuxBox with its X-bellied penguin logo and a laser-engraved birch panel.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="xTool Studio LinuxBox">
   <meta name="twitter:description" content="Run xTool Studio on Linux or FreeBSD. Download the open-source installer and check system requirements.">
   <meta name="twitter:image" content="https://akitaengineering.github.io/xTool-Studio-LinuxBox/assets/social-card.jpg">
-  <meta name="twitter:image:alt" content="xTool Studio LinuxBox wordmark next to laser-engraved birch.">
+  <meta name="twitter:image:alt" content="xTool Studio LinuxBox with its X-bellied penguin logo and a laser-engraved birch panel.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
         "@type": "WebPage",
         "@id": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/#webpage",
         "url": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/",
-        "name": "xTool Studio on Linux and FreeBSD | LinuxBox",
+        "name": "xTool Studio LinuxBox | Linux and FreeBSD",
         "description": "Run xTool Studio on Linux with Wine, Podman, and Distrobox, or on FreeBSD with native Wine.",
         "isPartOf": { "@id": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/#website" },
         "mainEntity": { "@id": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/#software" },
@@ -58,6 +58,7 @@
         "alternateName": "xTool Studio Cachy Box",
         "description": "An open-source installer and community compatibility project for running the Windows edition of xTool Studio through Wine on Linux and FreeBSD.",
         "url": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/",
+        "image": "https://akitaengineering.github.io/xTool-Studio-LinuxBox/assets/linuxbox-penguin.png",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": ["Linux (x86-64)", "FreeBSD (amd64)"],
         "softwareRequirements": "Linux: Bash, curl, Podman, Distrobox, X11 or XWayland. FreeBSD: Bash, curl, pkg, and doas or sudo.",
@@ -100,7 +101,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
-        <img src="assets/terminal-mark.png" alt="" width="36" height="36">
+        <img src="assets/linuxbox-penguin.png" alt="" width="42" height="42">
         <span>xTool Studio <strong>LinuxBox</strong></span>
       </a>
       <nav aria-label="Main navigation">
@@ -115,8 +116,7 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open-source compatibility</p>
-        <h1 id="hero-title">xTool Studio <em>on Linux.</em></h1>
+        <h1 id="hero-title">xTool Studio <span>LinuxBox</span></h1>
         <p class="hero-description">Run the Windows edition of xTool Studio for laser cutting and engraving. LinuxBox sets up Wine with Distrobox and Podman on Linux, or native Wine on FreeBSD.</p>
         <div class="actions">
           <a class="button button-primary" href="#download">Download LinuxBox <span aria-hidden="true">↓</span></a>
@@ -127,14 +127,6 @@
         <img src="assets/engraving-workshop.webp" alt="Laser-engraved topographic lines on a circular birch panel resting on a steel honeycomb bed" width="1200" height="900" fetchpriority="high">
         <figcaption>Workshop illustration</figcaption>
       </figure>
-    </section>
-
-    <section class="platform-bar" aria-label="Platform and software overview">
-      <dl class="wrap platform-grid">
-        <div><dt>Linux · x86-64</dt><dd>Ubuntu 24.04 via Distrobox</dd></div>
-        <div><dt>FreeBSD · amd64</dt><dd>Native Wine via pkg</dd></div>
-        <div><dt>Tested Windows build</dt><dd>xTool Studio 1.9.11</dd></div>
-      </dl>
     </section>
 
     <section class="wrap section" id="setup" aria-labelledby="setup-title">
@@ -245,7 +237,7 @@
     <div class="wrap footer-grid">
       <div class="footer-project">
         <a class="brand" href="./">
-          <img src="assets/terminal-mark.png" alt="" width="36" height="36" loading="lazy">
+          <img src="assets/linuxbox-penguin.png" alt="" width="42" height="42" loading="lazy">
           <span>xTool Studio <strong>LinuxBox</strong></span>
         </a>
         <p>An independent project maintained by <a href="https://www.akitaengineering.com">Akita Engineering</a>. xTool Studio is proprietary software owned by xTool. LinuxBox scripts are licensed under <a href="https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/blob/main/LICENSE">GPL-3.0-only</a>.</p>
