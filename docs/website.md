@@ -12,7 +12,7 @@ The canonical URL, social image URLs, structured data, sitemap, and `llms.txt` u
 
 ## Visual assets
 
-- [`engraving-workshop.webp`](../site/assets/engraving-workshop.webp) was generated with the built-in image generation tool. It is labeled as an illustration on the site and also used in the social preview.
+- [`engraving-workshop.webp`](../site/assets/engraving-workshop.webp) was generated with the built-in image generation tool for the homepage and social preview.
 - [`linuxbox-penguin.png`](../site/assets/linuxbox-penguin.png) was generated with the built-in image generation tool for the site header, footer, favicon, and social preview.
 - [`xtool-studio-screenshot.webp`](../site/assets/xtool-studio-screenshot.webp) captures the xTool Studio 1.9.11 first-run dialog through the LinuxBox launcher on Wine 11.23, using a temporary Wine prefix and virtual display.
 - [`linuxbox-install-preview.webp`](../site/assets/linuxbox-install-preview.webp) captures the terminal output of `./install.sh --dry-run --yes` from LinuxBox v1.1.0.
