@@ -1,0 +1,18 @@
+# xTool Studio LinuxBox
+
+> An open-source Akita Engineering installer for running the Windows edition of xTool Studio on Linux and FreeBSD through Wine.
+
+Linux x86-64 uses Wine inside an Ubuntu 24.04 Distrobox container managed by Podman. The Linux host needs Bash, curl, Podman, Distrobox, and X11 or XWayland. FreeBSD amd64 uses Wine from pkg and requires Bash, curl, pkg, and working doas or sudo.
+
+The LinuxBox compatibility target is xTool Studio 1.9.11. The tagged LinuxBox v1.1.0 installer looks for the newest xTool Studio Windows build unless the user supplies an installer URL. The product site's setup command uses `--url` to select the tested build. LinuxBox downloads the proprietary Windows installer directly from xTool. Device access, network discovery, and cameras depend on the xTool model and host.
+
+LinuxBox was previously named xTool Studio Cachy Box. Its scripts are GPL-3.0-only. xTool Studio is owned by xTool, which publishes desktop builds for Windows and macOS.
+
+## Project links
+
+- [Product website](https://akitaengineering.github.io/xTool-Studio-LinuxBox/): System requirements, installation steps, screenshots, and common questions.
+- [Latest LinuxBox release](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest): Download the source archive and view the release notes.
+- [Source repository](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox): Project code and installation reference.
+- [Troubleshooting](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/blob/main/docs/troubleshooting.md): First-run rendering, device access, and log collection.
+- [Attribution and licensing](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/blob/main/docs/attribution.md): License and upstream credits.
+- [Akita Labs Inc.](https://akitalabs.ca): Company website. Contact info@akitalabs.ca, 4551 Zimmerman Ave, Niagara Falls, Ontario, Canada.

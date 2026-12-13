@@ -4,7 +4,7 @@ Run the Windows edition of xTool Studio on x86-64 Linux with Wine, Distrobox, an
 
 **xTool Studio LinuxBox is an [Akita Engineering](https://www.akitaengineering.com) project.** xTool publishes and supports xTool Studio for Windows and macOS. LinuxBox provides community compatibility for Linux and FreeBSD. [xTool system requirements](https://support.xtool.com/article/2403)
 
-[Download the latest release](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md)
+[Product website](https://akitaengineering.github.io/xTool-Studio-LinuxBox/) · [Download the latest release](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md)
 
 ## Before you install
 
