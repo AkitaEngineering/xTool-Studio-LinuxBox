@@ -46,7 +46,7 @@ services:
           fi
           notes=$$(curl --fail -fsSL --retry 5 --retry-delay 2 --connect-timeout 15 --max-time 60 "$$notes_url" || true)
           if [ "$${XTOOL_EXPERIMENTAL:-}" = "1" ]; then
-            echo "Experimental xTool Studio build selected. LinuxBox supports $$supported_version." >&2
+            echo "Experimental xTool Studio build selected. XTool Studio LinuxBox supports $$supported_version." >&2
             picked=$$(printf "%s" "$$notes" | grep -oE 'https://storage\.atomm\.com/[^"[:space:]]+/xTool-Studio-x64-[0-9.]+\.exe' | head -n 1 || true)
           else
             picked=$$(printf "%s" "$$notes" | grep -oE 'https://storage\.atomm\.com/[^"[:space:]]+/xTool-Studio-x64-[0-9.]+\.exe' | grep -F "xTool-Studio-x64-$$supported_version.exe" | head -n 1 || true)

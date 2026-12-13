@@ -1,11 +1,11 @@
 ---
 name: Bug report
-about: Report a problem with xTool Studio LinuxBox
+about: Report a problem with XTool Studio LinuxBox
 ---
 
 ## Environment
 
-- LinuxBox release or commit
+- XTool Studio LinuxBox release or commit
 - Host OS and version
 - Desktop and session type (X11 or Wayland)
 - GPU and installer graphics option

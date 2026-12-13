@@ -14,7 +14,7 @@ HOST_OS="$(uname -s)"
 
 usage(){
     cat <<HELP
-xTool Studio LinuxBox uninstaller · Akita Engineering
+XTool Studio LinuxBox uninstaller · Akita Engineering
 https://www.akitaengineering.com
 
 Usage
@@ -62,7 +62,7 @@ done
 
 case "$HOST_OS" in
     Linux|FreeBSD) ;;
-    *) printf 'xTool Studio LinuxBox supports Linux and FreeBSD. Detected %s.\n' "$HOST_OS" >&2; exit 1 ;;
+    *) printf 'XTool Studio LinuxBox supports Linux and FreeBSD. Detected %s.\n' "$HOST_OS" >&2; exit 1 ;;
 esac
 
 if [ "$DRY_RUN" = false ]; then
@@ -89,11 +89,11 @@ run_logged(){
     return "${PIPESTATUS[0]}"
 }
 
-echo 'xTool Studio LinuxBox uninstaller · Akita Engineering'
+echo 'XTool Studio LinuxBox uninstaller · Akita Engineering'
 
 if [ "$HOST_OS" = "Linux" ] && [ "$DRY_RUN" = true ]; then
     log "Would remove the xTool Studio desktop export and '$CONTAINER_NAME' container if present."
-    log 'Would try to remove unused LinuxBox Podman images.'
+    log 'Would try to remove unused XTool Studio LinuxBox Podman images.'
 elif [ "$HOST_OS" = "Linux" ]; then
     if command -v distrobox &>/dev/null; then
         if ! containers="$(distrobox list --no-color)"; then

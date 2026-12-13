@@ -97,7 +97,7 @@ resolve_xtool_url(){
         experimental_url=$(xtool_release_note_urls "$notes" | head -n 1)
         if [ -n "$experimental_url" ]; then
             XTOOL_URL="$experimental_url"
-            log "WARN" "Experimental xTool Studio build selected. LinuxBox supports $SUPPORTED_XTOOL_VERSION. Newer builds may not start: $XTOOL_URL"
+            log "WARN" "Experimental xTool Studio build selected. XTool Studio LinuxBox supports $SUPPORTED_XTOOL_VERSION. Newer builds may not start: $XTOOL_URL"
         else
             XTOOL_URL="$SUPPORTED_XTOOL_URL"
             log "WARN" "Could not resolve an experimental xTool Studio build. Keeping supported $SUPPORTED_XTOOL_VERSION: $XTOOL_URL"
@@ -151,7 +151,7 @@ img_choice=""
 
 usage(){
     cat <<EOF
-xTool Studio LinuxBox installer · Akita Engineering
+XTool Studio LinuxBox installer · Akita Engineering
 https://www.akitaengineering.com
 
 Usage
@@ -235,7 +235,7 @@ if [ "$(id -u)" -eq 0 ] && [ "$DRY_RUN" = false ] && [ "$PRECHECK" = false ]; th
     exit 1
 fi
 
-echo "xTool Studio LinuxBox installer · Akita Engineering"
+echo "XTool Studio LinuxBox installer · Akita Engineering"
 LAST_STEP="init"
 
 fail(){
@@ -261,7 +261,7 @@ case "$HOST_OS" in
 esac
 case "$(uname -m)" in
     x86_64|amd64) ;;
-    *) fail 'xTool Studio LinuxBox requires an x86-64 host.' ;;
+    *) fail 'XTool Studio LinuxBox requires an x86-64 host.' ;;
 esac
 
 cleanup_setup(){

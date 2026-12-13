@@ -1,6 +1,6 @@
 # Attribution
 
-xTool Studio LinuxBox is developed and maintained by [Akita Engineering](https://www.akitaengineering.com).
+XTool Studio LinuxBox is developed and maintained by [Akita Engineering](https://www.akitaengineering.com).
 
 Copyright (c) 2026 Akita Engineering. The scripts and configuration in this repository are licensed under the [GNU General Public License v3.0 only](../LICENSE).
 
@@ -8,4 +8,4 @@ The project builds on container tooling originally written by Sascha Schüller a
 
 Version 1.0.0 was published under the MIT license, with copyright held by Sascha Schüller and Akita Engineering. That tagged release stays available under MIT. Later revisions of this repository are distributed under GPL-3.0-only.
 
-xTool Studio is proprietary software owned by xTool. The installer downloads the Windows build directly from the vendor, and the release source contains the LinuxBox automation. This is an independent project and has no affiliation with xTool. [xTool software downloads](https://www.xtool.com/pages/software)
+xTool Studio is proprietary software owned by xTool. The installer downloads the Windows build directly from the vendor, and the release source contains the XTool Studio LinuxBox automation. This is an independent project and has no affiliation with xTool. [xTool software downloads](https://www.xtool.com/pages/software)

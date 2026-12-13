@@ -1,8 +1,8 @@
-# xTool Studio LinuxBox
+# XTool Studio LinuxBox
 
 Run the Windows edition of xTool Studio on x86-64 Linux with Wine, Distrobox, and Podman. FreeBSD has a separate native Wine install path.
 
-**xTool Studio LinuxBox is an [Akita Engineering](https://www.akitaengineering.com) project.** xTool publishes and supports xTool Studio for Windows and macOS. LinuxBox provides community compatibility for Linux and FreeBSD. [xTool system requirements](https://support.xtool.com/article/2403)
+**XTool Studio LinuxBox is an [Akita Engineering](https://www.akitaengineering.com) project.** It provides community compatibility for Linux and FreeBSD. xTool publishes and supports xTool Studio for Windows and macOS. [xTool system requirements](https://support.xtool.com/article/2403)
 
 [Product website](https://akitaengineering.github.io/xTool-Studio-LinuxBox/) · [Download the latest release](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/releases/latest) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md)
 
@@ -10,8 +10,8 @@ Run the Windows edition of xTool Studio on x86-64 Linux with Wine, Distrobox, an
 
 | Host | What you need |
 | --- | --- |
-| **Linux x86-64** | Bash, curl, Podman, Distrobox, and an X11 or XWayland desktop session. LinuxBox sets up Wine 10 or newer inside Ubuntu 24.04 and uses WineHQ when it needs to install Wine. |
-| **FreeBSD amd64** | Bash, curl, `pkg`, and a working `doas` or `sudo` configuration. Install Bash and curl with `pkg install bash curl` as root, then run LinuxBox as your regular user. FreeBSD uses Wine from `pkg`. |
+| **Linux x86-64** | Bash, curl, Podman, Distrobox, and an X11 or XWayland desktop session. The installer sets up Wine 10 or newer inside Ubuntu 24.04 and uses WineHQ when it needs to install Wine. |
+| **FreeBSD amd64** | Bash, curl, `pkg`, and a working `doas` or `sudo` configuration. Install Bash and curl with `pkg install bash curl` as root, then run the XTool Studio LinuxBox installer as your regular user. FreeBSD uses Wine from `pkg`. |
 
 Allow several GiB of free space for the container, Windows installer, and extracted app. For NVIDIA on Linux, install `nvidia-container-toolkit` and make sure Podman can find an NVIDIA CDI spec under `/etc/cdi` or `/var/run/cdi`. AMD and Intel use the host's graphics drivers. Choose **Software rendering** if you lack GPU access. Some xTool Studio versions render their first-run screens more reliably with a GPU.
 
@@ -60,11 +60,13 @@ FreeBSD terminal launch
 "$HOME/.local/bin/xToolStudio"
 ```
 
-## Upgrade or remove LinuxBox
+<a name="upgrade-or-remove-linuxbox"></a>
 
-Download the new LinuxBox release and rerun `./install.sh` from its folder. A rerun installs supported xTool Studio 1.9.11 and replaces a cached Windows installer when that URL changes. Pass `--experimental` to try a newer xTool Studio build instead of replacing the cache with 1.9.11. On Linux the installer replaces the named container. The Wine prefix and cached installer live in your home directory and carry over from **xTool Studio Cachy Box**.
+## Upgrade or remove XTool Studio LinuxBox
 
-Run `./uninstall.sh` or `./uninstall.fish` to remove the launcher and setup files. On Linux, this also removes the selected Distrobox container and tries to remove unused LinuxBox images. The uninstaller asks whether to delete the Wine prefix and cached Windows installer. The default is to keep them. Add `--yes` to keep them and skip the question, `--dry-run` to preview removal, or `--container-name NAME` if you used a custom name.
+Download the new release and rerun `./install.sh` from its folder. A rerun installs supported xTool Studio 1.9.11 and replaces a cached Windows installer when that URL changes. Pass `--experimental` to try a newer xTool Studio build instead of replacing the cache with 1.9.11. On Linux the installer replaces the named container. The Wine prefix and cached installer live in your home directory and carry over from **xTool Studio Cachy Box**.
+
+Run `./uninstall.sh` or `./uninstall.fish` to remove the launcher and setup files. On Linux, this also removes the selected Distrobox container and tries to remove unused XTool Studio LinuxBox images. The uninstaller asks whether to delete the Wine prefix and cached Windows installer. The default is to keep them. Add `--yes` to keep them and skip the question, `--dry-run` to preview removal, or `--container-name NAME` if you used a custom name.
 
 | Location | Contents |
 | --- | --- |
@@ -77,6 +79,6 @@ USB, network discovery, and cameras depend on your xTool model and host configur
 
 ## Sponsor
 
-LinuxBox stays free. If it saves you a setup, you can sponsor [Akita Engineering](https://github.com/sponsors/AkitaEngineering). The Sponsor button on this repository takes one-time and monthly payments through GitHub Sponsors. That money goes toward testing and keeping the installer working as xTool Studio and Wine change.
+XTool Studio LinuxBox stays free. If it saves you a setup, you can sponsor [Akita Engineering](https://github.com/sponsors/AkitaEngineering). The Sponsor button on this repository takes one-time and monthly payments through GitHub Sponsors. That money goes toward testing and keeping the installer working as xTool Studio and Wine change.
 
-LinuxBox's scripts and configuration are licensed under the GNU General Public License version 3. The Windows installer is downloaded from xTool and is governed by xTool's terms. [License](LICENSE) · [Attribution](docs/attribution.md) · [Shouts out](Shouts_Out.md)
+The project's scripts and configuration are licensed under the GNU General Public License version 3. The Windows installer is downloaded from xTool and is governed by xTool's terms. [License](LICENSE) · [Attribution](docs/attribution.md) · [Shouts out](Shouts_Out.md)

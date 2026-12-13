@@ -29,7 +29,7 @@ fi
 printf '\n[%s] Starting xTool Studio\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
 
 if ! command -v wine >/dev/null 2>&1; then
-	echo 'Wine is missing. Run ./install.sh from the xTool Studio LinuxBox release to repair the setup.' >&2
+	echo 'Wine is missing. Run ./install.sh from the XTool Studio LinuxBox release to repair the setup.' >&2
 	exit 1
 fi
 

@@ -1,8 +1,8 @@
-# Troubleshooting xTool Studio LinuxBox
+# Troubleshooting XTool Studio LinuxBox
 
 ## A newer xTool Studio build does not open
 
-LinuxBox installs xTool Studio 1.9.11 unless you pass `--experimental` or `--url`. On 1.11 the country window opens without the 1.9.11 graphics overrides, and the 1.9.11 archive patch is left unused because Electron rejects a changed `app.asar`. A log line about `rpc-preload.mjs` can appear while that window is already on screen. Rerun `./install.sh` without `--experimental` to return to 1.9.11.
+XTool Studio LinuxBox installs xTool Studio 1.9.11 unless you pass `--experimental` or `--url`. On 1.11 the country window opens without the 1.9.11 graphics overrides, and the 1.9.11 archive patch is left unused because Electron rejects a changed `app.asar`. A log line about `rpc-preload.mjs` can appear while that window is already on screen. Rerun `./install.sh` without `--experimental` to return to 1.9.11.
 
 ## Setup stops before xTool Studio appears
 
@@ -25,8 +25,8 @@ On FreeBSD, run `"$HOME/.local/bin/xToolStudio"`. For app-menu launches on eithe
 ## xTool Studio 1.9.11 has a blank or clipped first-run window
 
 - Use your NVIDIA, AMD, or Intel graphics option. Software rendering can open a blank country window. Allow about 15 seconds for the dialog to paint.
-- Rerun the current LinuxBox installer if you upgraded from an older checkout. The launcher log should show `Wine: wine-10` or later on Linux. Ubuntu's stock Wine 9 can crash when opening this dialog.
-- Complete the country, privacy, and improvement-plan dialogs in xTool Studio. If Confirm is clipped, resize or maximize the dialog. LinuxBox applies a window-size workaround on GNOME-family desktops.
+- Rerun the current installer if you upgraded from an older checkout. The launcher log should show `Wine: wine-10` or later on Linux. Ubuntu's stock Wine 9 can crash when opening this dialog.
+- Complete the country, privacy, and improvement-plan dialogs in xTool Studio. If Confirm is clipped, resize or maximize the dialog. The launcher applies a window-size workaround on GNOME-family desktops.
 - If the Start Page is blank after you select a country, close and reopen xTool Studio. The launcher uses ANGLE GL for the Start Page once a country is saved. If the top of a maximized window is clipped on GNOME, check for `Decorated=N (GNOME-family compositor)` in the launch log.
 
 ## xTool Studio cannot find a device
@@ -35,4 +35,4 @@ Windows prompts to install RNDIS or CH340 drivers refer to Windows USB helpers. 
 
 ## Report an issue
 
-Include the LinuxBox release tag, your OS and desktop session (X11 or Wayland), GPU, xTool Studio version, and the steps up to the error. For device issues, add the machine model and how it connects. Paste the relevant part of the setup or launch log after removing private paths, device identifiers, and account details. [GitHub issues](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/issues)
+Include the XTool Studio LinuxBox release tag, your OS and desktop session (X11 or Wayland), GPU, xTool Studio version, and the steps up to the error. For device issues, add the machine model and how it connects. Paste the relevant part of the setup or launch log after removing private paths, device identifiers, and account details. [GitHub issues](https://github.com/AkitaEngineering/xTool-Studio-LinuxBox/issues)

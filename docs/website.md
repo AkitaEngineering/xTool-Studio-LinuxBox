@@ -1,4 +1,4 @@
-# LinuxBox product website
+# XTool Studio LinuxBox product website
 
 The static site lives in [`site/`](../site/). Open `site/index.html` to preview it locally. For the clipboard button and normal HTTP asset loading, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` from the repository root and open `http://127.0.0.1:8000/`.
 
@@ -14,8 +14,8 @@ The canonical URL, social image URLs, structured data, sitemap, and `llms.txt` u
 
 - [`engraving-workshop.webp`](../site/assets/engraving-workshop.webp) was generated with the built-in image generation tool for the homepage and social preview.
 - [`linuxbox-penguin.png`](../site/assets/linuxbox-penguin.png) was generated with the built-in image generation tool for the site header, footer, favicon, and social preview.
-- [`xtool-studio-screenshot.webp`](../site/assets/xtool-studio-screenshot.webp) captures the xTool Studio 1.9.11 first-run dialog through the LinuxBox launcher on Wine 11.23, using a temporary Wine prefix and virtual display.
-- [`linuxbox-install-preview.webp`](../site/assets/linuxbox-install-preview.webp) captures the terminal output of `./install.sh --dry-run --yes` from LinuxBox v1.1.0.
+- [`xtool-studio-screenshot.webp`](../site/assets/xtool-studio-screenshot.webp) captures the xTool Studio 1.9.11 first-run dialog through the XTool Studio LinuxBox launcher on Wine 11.23, using a temporary Wine prefix and virtual display.
+- [`linuxbox-install-preview.webp`](../site/assets/linuxbox-install-preview.webp) shows the terminal output of `./install.sh --dry-run --yes` on an NVIDIA Linux host.
 - Manrope is self-hosted under the [SIL Open Font License](../site/assets/manrope-OFL.txt).
 
 ### Illustration prompt
@@ -24,4 +24,4 @@ The canonical URL, social image URLs, structured data, sitemap, and `llms.txt` u
 
 ### Logo prompt
 
-> Design an original LinuxBox product logo. A front-facing penguin with a charcoal-black silhouette, a warm ivory belly, and a single thick terracotta X centred on its belly. Use simple solid shapes, tiny ivory eyes, and a small amber beak and feet. Make the penguin confident and friendly, with a compact symmetrical silhouette and an X that stays readable at favicon size. Centre the full penguin on a transparent square canvas with a little padding. Flat colours only. No wording, border, badge, shadow, or background.
+> Design an original XTool Studio LinuxBox product logo. A front-facing penguin with a charcoal-black silhouette, a warm ivory belly, and a single thick terracotta X centred on its belly. Use simple solid shapes, tiny ivory eyes, and a small amber beak and feet. Make the penguin confident and friendly, with a compact symmetrical silhouette and an X that stays readable at favicon size. Centre the full penguin on a transparent square canvas with a little padding. Flat colours only. No wording, border, badge, shadow, or background.

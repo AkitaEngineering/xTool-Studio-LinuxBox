@@ -85,7 +85,7 @@ xtool_install_wine() {
     ver="$(command -v wine >/dev/null 2>&1 && wine --version 2>/dev/null || true)"
     major="$(printf '%s\n' "$ver" | sed -n 's/^wine-\([0-9][0-9]*\).*/\1/p' | head -n 1)"
     if [ -z "$major" ] || [ "$major" -lt 10 ]; then
-        echo "ERROR: LinuxBox requires Wine 10 or newer. Found ${ver:-no Wine}." >&2
+        echo "ERROR: XTool Studio LinuxBox requires Wine 10 or newer. Found ${ver:-no Wine}." >&2
         echo 'WineHQ did not install. Check that dl.winehq.org is reachable and i386 packages installed.' >&2
         return 1
     fi

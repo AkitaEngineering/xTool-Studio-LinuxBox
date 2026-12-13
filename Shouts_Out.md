@@ -1,6 +1,6 @@
 # Shouts out
 
-Thanks to the people and places that helped xTool Studio LinuxBox get here.
+Thanks to the people and places that helped XTool Studio LinuxBox get here.
 
 ## Testing
 

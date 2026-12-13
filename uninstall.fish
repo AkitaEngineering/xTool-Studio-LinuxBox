@@ -7,7 +7,7 @@ set script_dir (dirname (status filename))
 set bash_script "$script_dir/uninstall.sh"
 
 if not type -q bash
-    echo "ERROR: bash is required to uninstall xTool Studio LinuxBox."
+    echo "ERROR: bash is required to uninstall XTool Studio LinuxBox."
     exit 1
 end
 

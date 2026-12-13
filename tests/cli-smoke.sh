@@ -68,9 +68,9 @@ expect_usage_error() {
 }
 
 ./install.sh --help > "$scratch/output"
-grep -Fq 'xTool Studio LinuxBox' "$scratch/output"
+grep -Fq 'XTool Studio LinuxBox installer · Akita Engineering' "$scratch/output"
 ./uninstall.sh --help > "$scratch/output"
-grep -Fq 'Akita Engineering' "$scratch/output"
+grep -Fq 'XTool Studio LinuxBox uninstaller · Akita Engineering' "$scratch/output"
 
 expect_usage_error ./install.sh --gpu
 expect_usage_error ./install.sh --gpu 7
